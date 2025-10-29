@@ -1,31 +1,92 @@
-# Sentiment Analysis Using Machine Learning | End-to-End Resume Project with Python
+# Sentiment Analysis Using Machine Learning
 
-Learn how to build a Sentiment Analysis Project using Machine Learning and NLP in Python! 🚀
-In this full step-by-step tutorial, we’ll analyze real-world text data and classify emotions as Positive, Negative, or Neutral using powerful machine learning algorithms.
+![Sentiment Analysis Example](image.png)
 
-This Sentiment Analysis Machine Learning Project is perfect for data science, AI, and NLP enthusiasts who want to build a real-world project for their portfolio and understand how text analytics and natural language processing work in practice.
+This project demonstrates end-to-end sentiment analysis on social media data using various machine learning models. It includes data cleaning, exploratory data analysis (EDA), feature extraction, model training, evaluation, and deployment of a prediction API.
 
-We’ll cover everything — from data preprocessing and text vectorization to model training, evaluation, and visualization — all explained clearly using Python.
+## Features
+- Data loading and inspection
+- Exploratory Data Analysis (EDA) with visualizations
+- Text cleaning and preprocessing
+- Feature extraction using TF-IDF
+- Model training and comparison (Logistic Regression, Naive Bayes, SVM, Random Forest)
+- Model evaluation and accuracy comparison
+- Saving the best model and vectorizer
+- FastAPI-based local prediction API
+- Example predictions and dataset export
 
-🧠 What You’ll Learn:
+## Project Structure
+- `Analysis.ipynb`: Main Jupyter notebook with all steps
+- `sentimentdataset.csv`: Raw dataset
+- `cleaned_sentiment_dataset.csv`: Cleaned dataset after processing
+- `best_sentiment_model.pkl`: Saved best-performing model
+- `tfidf_vectorizer.pkl`: Saved TF-IDF vectorizer
+- `app.py`: FastAPI app for local API inference
 
-✅ How to clean and preprocess text data (remove stopwords, punctuation, lemmatization)
-✅ Extract features using TF-IDF and Bag of Words (BoW)
-✅ Build and compare ML models (Logistic Regression, Naive Bayes, Random Forest, XGBoost)
-✅ Evaluate performance using Accuracy, Precision, Recall, F1-Score, and Confusion Matrix
-✅ Visualize sentiment distribution and word clouds
-✅ Deploy your sentiment analysis model for real-world use
+## Getting Started
 
-🧩 Tools & Libraries Used:
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Adetayo047/Sentiment_analysis.git
+cd Sentiment-Analysis
+```
 
-Python | Pandas | NumPy | Matplotlib | Seaborn | Scikit-learn | NLTK | WordCloud
+### 2. Install Dependencies
+You can install all required packages using pip:
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn nltk wordcloud fastapi uvicorn joblib
+```
+Or run the following cell in the notebook:
+```python
+pip install Pandas NumPy Matplotlib Seaborn Scikit-learn NLTK WordCloud
+```
 
-💼 Project Type:
+### 3. Run the Notebook
+Open `Analysis.ipynb` in Jupyter or VS Code and run the cells step by step to:
+- Load and inspect the data
+- Perform EDA and visualize trends
+- Clean and preprocess text
+- Extract features and train models
+- Evaluate and save the best model
 
-Machine Learning | NLP | Data Science | Python | Sentiment Analysis | Text Classification | Natural Language Processing
+### 4. Run the FastAPI App
+After saving the model and vectorizer, start the API:
+```bash
+uvicorn app:app --reload
+```
+- The API will be available at `http://127.0.0.1:8000/`
+- Use the `/predict` endpoint with a POST request to get sentiment predictions for new text.
 
-🔔 Don’t Forget To:
+#### Example Request
+```json
+POST /predict
+{
+  "text": "I love this new feature!"
+}
+```
+Response:
+```json
+{
+  "sentiment": "Positive"
+}
+```
 
-👍 Like | 💬 Comment | 🔔 Subscribe for more AI, ML, and Data Science Projects: @SouvikChai
+## Notebook Workflow Overview
+1. **Import Libraries**: All necessary libraries for data handling, visualization, modeling, and evaluation.
+2. **Load Dataset**: Read the CSV file and inspect its structure.
+3. **Initial Data Inspection**: Check for missing values, class distribution, and summary statistics.
+4. **EDA**: Visualize sentiment distribution, platform/country trends, and relationships between features.
+5. **Text Cleaning**: Remove URLs, mentions, hashtags, punctuation, and stopwords.
+6. **Text Analysis**: Word counts, most common words, and word clouds for each sentiment.
+7. **Feature Extraction**: Use TF-IDF to convert text to numerical features.
+8. **Model Training**: Train and compare multiple ML models.
+9. **Evaluation**: Visualize and compare model accuracies, print classification reports.
+10. **Save Model**: Export the best model and vectorizer for deployment.
+11. **API Deployment**: Use FastAPI to serve predictions locally.
+12. **Export Cleaned Data**: Save the cleaned dataset for future use.
 
-📢 Share this project with your friends who are learning Machine Learning, NLP, and Python!
+## Limitations
+- The notebook assumes the dataset is in the correct format and available in the working directory.
+- The FastAPI app uses a simplified text cleaning function for deployment (no NLTK dependency).
+- Model performance depends on data quality and class balance.
+
